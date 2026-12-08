@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2c3e50">
+    <title>Praktikum 10 PROJECT: Animasi Hero, Firebase Authentication & APK Rilis - Report | Abdullah Al Ramadhani</title>
+    <link rel="icon" href="../foto/keren.png" type="image/png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+    
+    .breadcrumb-nav {
+        background: var(--bg-light, #f4f1ea);
+        border-bottom: 1px solid rgba(26, 60, 94, 0.08);
+        padding: 14px 0;
+    }
+    .breadcrumb-nav .container {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.95rem;
+    }
+    .breadcrumb-nav a {
+        color: var(--primary-color, #1a3c5e);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s ease;
+    }
+    .breadcrumb-nav a:hover {
+        color: var(--secondary-color, #c5a059);
+    }
+    .breadcrumb-nav .separator {
+        color: rgba(26, 60, 94, 0.4);
+    }
+    .breadcrumb-nav .current {
+        color: rgba(26, 60, 94, 0.75);
+        font-weight: 500;
+    }
+
+    /* Halaman detail mandiri: selalu tampilkan isi laporan */
+    #report-detail-section,
+    .report-detail {
+        display: block;
+    }
+    
+    /* Report image style */
+    .report-image {
+        width: 100%;
+        max-width: 600px;
+        height: auto;
+        border-radius: 8px;
+        margin: 20px auto;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        display: block;
+    }
+    
+    /* Screenshot image - smaller */
+    .report-image.screenshot {
+        max-width: 350px;
+    }
+    
+    /* Code image - larger */
+    .report-image.code {
+        max-width: 700px;
+    }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="../index.html"><img src="../foto/logo.png" alt="Logo Saya"></a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../about.html">About</a></li>
+                    <li><a href="../portofolio.html">Portofolio</a></li>
+                    <li><a href="../report.html" class="active">Report</a></li>
+                    <li><a href="../contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <div class="container">
+            <a href="../report.html"><i class="fas fa-home"></i> Report</a>
+            <span class="separator">/</span>
+            <span class="current">Praktikum 10 PROJECT: Animasi Hero, Firebase Authentication & APK Rilis</span>
+        </div>
+    </nav>
+
+    
+    <main>
+        <section id="report-detail-section" aria-live="polite">
+            <div class="container">
+                <article id="laporan-flutter-project-resepku" class="report-detail" data-category="aplikasi-mobile">
+                    <div class="report-detail-header">
+                        <span class="report-badge badge-aplikasi-mobile">Aplikasi Mobile</span>
+                        <h2>Praktikum 10 PROJECT: Animasi Hero, Firebase Authentication & APK Rilis</h2>
+                    </div>
+                    <div class="report-detail-content report-document report-compact">
+                        
+                        <section class="report-document-block">
+                            <h3>A. Pendahuluan</h3>
+                            <p>ResepKu adalah aplikasi katalog resep yang dikembangkan bertahap selama praktikum Aplikasi Mobile. Pada tahap-tahap sebelumnya aplikasi ini sudah mampu mengambil daftar resep dari layanan dummyjson.com, menampilkan detail dan langkah memasak, menyimpan resep favorit beserta catatan dan jumlah memasak di basis data SQLite pada telepon, serta menyediakan pengaturan tampilan. Meskipun demikian, aplikasi tersebut belum memiliki identitas pengguna, perpindahan antarhalamannya masih terasa kaku, dan ia baru dapat dijalankan saat pengembangan, belum sebagai paket rilis yang siap dipasang dan dibagikan.</p>
+                            
+                            <p>Praktikum 10 menutup kekurangan tersebut. Foto resep dibuat bergerak halus dari daftar menuju halaman detail memakai widget Hero dan ikon hati favorit diberi animasi AnimatedSwitcher; pengguna kini harus masuk memakai Firebase Authentication sebelum membuka aplikasi, lengkap dengan halaman masuk, menu keluar, dan fitur lupa kata sandi; aplikasi diberi ikon peluncur, izin INTERNET, dan tanda tangan rilis sehingga dapat dibangun menjadi APK rilis; alur autentikasi diuji otomatis memakai FakeAuthService dan APK rilis diuji berdasarkan tujuh skenario; terakhir, gestur ketuk dua kali ditambahkan untuk menyimpan favorit dan penyimpanan favorit dipindahkan ke Cloud Firestore agar mengikuti akun.</p>
+                        </section>
+
+                        <section class="report-document-block">
+                            <h3>B. Tujuan</h3>
+                            <p>Setelah menyelesaikan Praktikum 10, penulis diharapkan mampu:</p>
+                            <ol>
+                                <li>Membuat animasi perpindahan foto antarhalaman dengan widget Hero (termasuk tag unik per resep dan flightShuttleBuilder) serta animasi perubahan ikon favorit dengan AnimatedSwitcher.</li>
+                                <li>Membuat project Firebase, mengaktifkan metode masuk Email/Password, menghubungkan aplikasi memakai Firebase CLI dan FlutterFire CLI, lalu merancang AuthService, AuthGate berbasis StreamBuilder, halaman masuk dan daftar satu formulir dua mode, tampilan akun dan menu Keluar di Pengaturan, serta fitur lupa kata sandi melalui email reset.</li>
+                                <li>Menyiapkan APK rilis: mengatur nama aplikasi dan izin INTERNET pada AndroidManifest utama, membuat ikon peluncur, menaikkan versi menjadi 1.0.0+10, membuat keystore dan key.properties, mengatur signing pada build.gradle.kts, lalu membangun dan memasang APK rilis per arsitektur prosesor.</li>
+                                <li>Menguji aplikasi secara otomatis memakai FakeAuthService pada widget test dan unit test pemetaan pesan kesalahan, menguji APK rilis berdasarkan tujuh skenario, menambahkan gestur ketuk dua kali pada foto resep untuk menyimpan favorit dengan animasi hati, serta menyimpan favorit per akun di Cloud Firestore dengan struktur users/{uid}/favorites/{recipeId} yang diamankan Security Rules.</li>
+                            </ol>
+                        </section>
+
+                        <section class="report-document-block">
+                            <h3>C. Langkah-Langkah</h3>
+                            <p>Pengerjaan mengikuti urutan bagian pada modul. Bagian A menambahkan animasi pada tampilan daftar, grid, dan detail resep. Bagian B menambahkan autentikasi Firebase beserta halaman masuknya. Bagian C menyiapkan ikon, izin, versi, dan penandatanganan untuk APK rilis. Bagian D berisi pengujian otomatis dan pengujian APK rilis. Setelah itu dikerjakan Latihan 1 sampai Latihan 3. Setiap bagian diakhiri checkpoint berupa tangkapan layar dari telepon penulis sebagai bukti hasil pengamatan.</p>
+                        </section>
+
+                        <section class="report-document-block">
+                            <h4>Bagian A — Hero dan Ikon Favorit Beranimasi</h4>
+                            <p>Bagian ini tidak mengubah data maupun logika aplikasi; yang diubah murni cara tampilan berpindah dan berubah. Dua animasi ditambahkan. Animasi pertama adalah Hero, yang membuat foto resep seolah terbang dari posisi kecilnya di daftar atau grid menuju posisi besarnya di halaman detail. Animasi kedua adalah AnimatedSwitcher pada ikon hati, yang membuat pergantian hati kosong menjadi hati penuh terasa hidup dengan perubahan skala, bukan sekadar berganti gambar secara tiba-tiba.</p>
+                            
+                            <h5>A.1 Membuat Widget RecipeHero</h5>
+                            <p>Agar foto di daftar, grid, dan detail dikenali sebagai foto yang sama, ketiganya harus memakai tag Hero yang sama untuk resep yang sama, tetapi berbeda antar resep. Supaya aturan penamaan tag tidak ditulis berulang dan tidak sampai salah ketik di salah satu tempat, dibuat satu widget pembungkus bernama RecipeHero di folder widgets. Widget ini menerima id resep dan widget anak berupa foto, lalu membentuk tag dengan pola recipe-image-&lt;id&gt;.</p>
+                            <p>Selain tag, RecipeHero juga mengatur flightShuttleBuilder, yaitu widget yang ditampilkan selama foto sedang terbang. Yang dipilih adalah foto dari halaman asal, karena foto tersebut sudah tampil sempurna di layar, sedangkan foto di halaman detail mungkin masih dalam proses dimuat dari jaringan. Dengan pilihan ini animasi tidak menampilkan kotak kosong atau gambar yang berkedip di tengah jalan.</p>
+                            
+                            <img src="../images/aplikasi_mobile_laprak10/01-kode-a-1-lib-widgets-recipe-hero-dart.png" alt="Kode A.1 - recipe_hero.dart" class="report-image code">
+                            
+                            <h5>A.2 Animasi pada RecipeTile</h5>
+                            <p>Pada tampilan daftar, foto kecil di sisi kiri setiap baris dibungkus RecipeHero dengan id resep yang bersangkutan. Foto tetap dipotong membulat memakai ClipRRect seperti sebelumnya, hanya saja sekarang ia menjadi titik awal animasi Hero ketika baris diketuk.</p>
+                            <p>Ikon hati di sisi kanan baris dibungkus AnimatedSwitcher berdurasi 250 milidetik dengan transisi skala. Hal yang paling penting di sini adalah key pada ikon: hati kosong dan hati penuh diberi ValueKey berdasarkan status favorit. Tanpa key yang berbeda, Flutter menganggap kedua ikon itu widget yang sama yang hanya berganti gambar, sehingga AnimatedSwitcher tidak merasa ada pergantian dan animasi tidak berjalan. Warna merah diberikan khusus untuk hati penuh agar status favorit mudah dibedakan sekilas.</p>
+                            
+                            <img src="../images/aplikasi_mobile_laprak10/02-kode-a-2-potongan-lib-widgets-recipe-tile-dart.png" alt="Kode A.2 - recipe_tile.dart" class="report-image code">
+                            
+                            <h5>A.3 Animasi pada RecipeGridCard</h5>
+                            <p>Perlakuan yang sama diterapkan pada tampilan grid dua kolom. Foto besar pada kartu dibungkus RecipeHero, dan tombol hati yang melayang di pojok kanan atas foto dibungkus AnimatedSwitcher dengan durasi, transisi, dan key yang sama seperti pada tampilan daftar. Keseragaman ini disengaja: pengguna yang berpindah antara tampilan daftar dan grid merasakan animasi yang konsisten, dan perilaku favorit tidak berbeda di kedua tampilan.</p>
+                            
+                            <img src="../images/aplikasi_mobile_laprak10/03-kode-a-3-potongan-lib-widgets-recipe-grid-card-dart.png" alt="Kode A.3 - recipe_grid_card.dart" class="report-image code">
+                            
+                            <h5>A.4 Hero pada DetailPage</h5>
+                            <p>Halaman detail pada proyek penulis memakai SliverAppBar dengan FlexibleSpaceBar, sehingga foto besar resep menjadi latar bilah atas yang dapat menyusut saat halaman digulir. Foto latar tersebut dibungkus RecipeHero dengan id yang sama seperti di daftar dan grid; inilah pasangan yang dicari Flutter ketika animasi Hero dijalankan. Judul pada FlexibleSpaceBar tetap berupa teks nama resep, dan foto tetap dimuat memakai CachedNetworkImage lengkap dengan penampung sementara dan gambar pengganti apabila pemuatan gagal, sehingga perilaku lama halaman detail tidak berubah selain bertambahnya animasi kedatangan foto.</p>
+                            
+                            <img src="../images/aplikasi_mobile_laprak10/04-kode-a-4-potongan-lib-pages-detail-page-dart-checkpoint-1.png" alt="Kode A.4 - detail_page.dart" class="report-image code">
+                            
+                            <h5>A.5 Mencoba Animasi</h5>
+                            <p>Pengujian dilakukan dengan menjalankan folder Checkpoint 1 pada telepon. Untuk keperluan dokumentasi, animasi sempat diperlambat sementara memakai timeDilation agar momen foto berada di tengah transisi dapat ditangkap layar; pengaturan sementara itu kemudian dihapus lagi sehingga folder Checkpoint 1 tetap berisi aplikasi dengan kecepatan animasi normal. Selain animasi Hero, ikon hati pada daftar dan grid diketuk berulang kali untuk memastikan pergantian hati kosong dan hati penuh selalu disertai animasi skala dan status favorit tersimpan seperti sebelumnya.</p>
+                            
+                            <img src="../images/aplikasi_mobile_laprak10/05-gambar-1-foto-resep-di-tengah-transisi-hero-menuju-halaman-detail.png" alt="Gambar 1 - Animasi Hero" class="report-image screenshot">
+                            <img src="../images/aplikasi_mobile_laprak10/06-gambar-2-halaman-detail-resep-setelah-transisi-selesai.png" alt="Gambar 2 - Hasil Animasi" class="report-image screenshot">
+                            
+                            <p><strong>Checkpoint 1</strong></p>
+                            <p>Gambar-gambar di atas menunjukkan hasil Bagian A. Gambar pertama menangkap foto resep Beef and Broccoli Stir-Fry di tengah perjalanan dari daftar menuju halaman detail: foto tampak membesar dan belum menempati posisi akhirnya, sementara halaman detail mulai terbentuk di belakangnya. Gambar kedua menunjukkan halaman detail yang sudah terbuka penuh, dengan foto yang sama kini menjadi latar bilah atas dan isi resep tampil di bawahnya. Kedua gambar memperlihatkan footer nomor induk dan nama penulis di bagian bawah layar.</p>
+                            <p>Dari pengamatan tersebut, pasangan tag antara daftar dan detail bekerja sebagaimana mestinya: foto yang diketuk adalah foto yang bergerak, dan tidak ada foto lain yang ikut berpindah. Animasi hati juga berjalan pada kedua tampilan. Dengan demikian Checkpoint 1 dinyatakan tercapai.</p>
+                        </section>
+
+                        <section class="report-document-block">
+                            <h4>Bagian B — Login dengan Firebase Authentication</h4>
+                            <p>Bagian ini menambahkan identitas pengguna ke ResepKu. Layanan yang dipakai adalah Firebase Authentication dengan metode email dan kata sandi. Aplikasi tidak lagi langsung membuka daftar resep; pengguna yang belum masuk diarahkan ke halaman masuk, sedangkan pengguna yang sudah masuk langsung melihat halaman utama. Seluruh logika autentikasi dipusatkan pada satu layanan agar halaman-halaman aplikasi tidak perlu berurusan langsung dengan Firebase.</p>
+                            
+                            <h5>B.1 Membuat Project Firebase dan Mengaktifkan Email/Password</h5>
+                            <p>Langkah pertama dilakukan di Firebase Console. Penulis membuat project Firebase bernama resepku-2411533016, sesuai pola penamaan yang diminta modul yaitu nama aplikasi diikuti nomor induk mahasiswa. Di dalam project tersebut, menu Authentication dibuka dan metode masuk Email/Password diaktifkan. Langkah pengaktifan ini tidak boleh dilewatkan: apabila metode tersebut masih mati, setiap usaha masuk dan mendaftar akan ditolak Firebase dengan kode operation-not-allowed, walaupun kode aplikasi sudah benar.</p>
+                            <p>Akun pengguna aplikasi dibuat dari dalam aplikasi itu sendiri melalui formulir pendaftaran, bukan dibuatkan satu per satu di console. Alamat email yang dipakai adalah email aktif penulis agar email reset kata sandi pada Latihan 1 benar-benar dapat diterima dan diperiksa.</p>
+                            
+                            <h5>B.2 Firebase CLI dan FlutterFire CLI</h5>
+                            <p>Agar aplikasi Flutter terhubung ke project Firebase yang tepat, konfigurasi tidak ditulis manual, melainkan dihasilkan oleh FlutterFire CLI. Untuk itu dipasang Firebase CLI melalui npm dan dilakukan login dengan akun Google penulis, kemudian FlutterFire CLI diaktifkan sebagai paket global Dart. Perintah flutterfire configure dijalankan dari dalam folder Checkpoint 2, memilih project resepku-2411533016 dan platform Android.</p>
+                            <p>Perintah tersebut menghasilkan dua berkas konfigurasi: lib/firebase_options.dart yang dibaca kode Dart, dan android/app/google-services.json yang dibaca sisi Android. Kedua berkas ini kemudian disalin ke folder tahap berikutnya — Checkpoint 3, Bagian D, Latihan 1, Latihan 2, dan Latihan 3 — karena setiap folder adalah salinan proyek yang berdiri sendiri. Folder Checkpoint 1 tidak memerlukan kedua berkas itu karena pada tahap tersebut aplikasi belum mengenal Firebase.</p>
+                            
+                            <img src="../images/aplikasi_mobile_laprak10/07-kode-b-1-perintah-penyiapan-firebase-terminal.png" alt="Kode B.1 - Perintah Firebase CLI" class="report-image code">
+                            
+                            <h5>B.3 Memasang Package Firebase</h5>
+                            <p>Dua package ditambahkan ke pubspec.yaml, yaitu firebase_core sebagai fondasi penghubung ke Firebase dan firebase_auth untuk layanan autentikasinya. Setelah package ditambahkan, perintah flutter pub get dijalankan dan aplikasi dihentikan lalu dijalankan ulang sepenuhnya, karena package yang mengandung kode native tidak cukup dimuat dengan hot reload.</p>
+                            
+                            <img src="../images/aplikasi_mobile_laprak10/08-kode-b-2-potongan-pubspec-yaml-dependensi-firebase.png" alt="Kode B.2 - pubspec.yaml Firebase" class="report-image code">
+                            
+                            <h5>B.4 AuthService</h5>
+                            <p>Kontrak autentikasi didefinisikan sebagai abstract interface class bernama AuthService. Kontrak ini hanya memuat hal yang dibutuhkan tampilan: aliran perubahan status masuk berupa email pengguna atau null, email pengguna yang sedang masuk, serta tiga aksi masuk, mendaftar, dan keluar. Dengan kontrak ini, widget tidak bergantung langsung pada Firebase; ketergantungan tersebut nantinya memudahkan pengujian pada Bagian D karena kontrak yang sama dapat diisi implementasi tiruan.</p>
+                            <p>Implementasi sesungguhnya bernama FirebaseAuthService. Setiap aksi memanggil metode FirebaseAuth yang sesuai, dan setiap FirebaseAuthException diterjemahkan menjadi AuthException berisi pesan berbahasa Indonesia melalui fungsi messageFor. Penerjemahan ini penting dari sisi keamanan maupun kenyamanan: kode invalid-credential, wrong-password, dan user-not-found sengaja disamakan menjadi satu pesan "Email atau password salah." agar aplikasi tidak membocorkan apakah suatu email terdaftar atau tidak.</p>
+                            
+                            <img src="../images/aplikasi_mobile_laprak10/09-kode-b-3-kontrak-lib-services-auth-service-dart.png" alt="Kode B.3 - AuthService Contract" class="report-image code">
+                            <img src="../images/aplikasi_mobile_laprak10/10-kode-b-4-implementasi-firebaseauthservice-ringkasan.png" alt="Kode B.4 - FirebaseAuthService" class="report-image code">
+                            <img src="../images/aplikasi_mobile_laprak10/11-kode-b-5-pemetaan-kode-kesalahan-menjadi-pesan-pengguna.png" alt="Kode B.5 - Pemetaan Error Messages" class="report-image code">
+                            
+                            <h5>B.5 AuthGate</h5>
+                            <p>AuthGate adalah penentu halaman pertama aplikasi. Widget ini mendengarkan aliran status masuk dari AuthService memakai StreamBuilder: selama status belum diketahui ditampilkan indikator memuat, apabila email bernilai null ditampilkan LoginPage, dan apabila ada email yang masuk ditampilkan HomePage. Perpindahan halaman tidak dilakukan dengan Navigator.push; ketika status berubah, StreamBuilder membangun ulang tampilannya dan halaman yang sesuai muncul dengan sendirinya.</p>
+                            
+                            <img src="../images/aplikasi_mobile_laprak10/12-kode-b-6-lib-pages-auth-gate-dart.png" alt="Kode B.6 - AuthGate" class="report-image code">
+                            
+                            <h5>B.6 LoginPage</h5>
+                            <p>Halaman masuk dan halaman pendaftaran digabung menjadi satu formulir dengan dua mode. Mode ditentukan oleh variabel _isRegister; judul, teks tombol utama, dan teks pengalih mode menyesuaikan dengan mode yang aktif. Penggabungan ini menghindari duplikasi kolom email dan kata sandi di dua halaman yang hampir sama.</p>
+                            <p>Formulir dilengkapi validasi sederhana: email wajib diisi dan harus mengandung tanda @ serta titik, kata sandi wajib diisi, dan pada mode daftar kata sandi minimal enam karakter sesuai ketentuan Firebase. Kolom kata sandi memiliki tombol mata untuk menampilkan atau menyembunyikan isian. Selama proses masuk atau daftar berlangsung, tombol utama menampilkan indikator memuat dan tidak dapat ditekan.</p>
+                            
+                            <img src="../images/aplikasi_mobile_laprak10/13-kode-b-7-potongan-lib-pages-login-page-dart-pengiriman-formulir.png" alt="Kode B.7 - LoginPage" class="report-image code">
+                            
+                            <h5>B.7 Menyesuaikan main.dart</h5>
+                            <p>Fungsi main diubah dalam tiga hal. Pertama, Firebase diinisialisasi sebelum aplikasi berjalan memakai konfigurasi hasil FlutterFire CLI. Kedua, FirebaseAuthService disediakan kepada seluruh widget melalui Provider dengan tipe kontrak AuthService. Ketiga, halaman awal MaterialApp diganti dari HomePage menjadi AuthGate.</p>
+                            
+                            <img src="../images/aplikasi_mobile_laprak10/14-kode-b-8-potongan-lib-main-dart-checkpoint-2.png" alt="Kode B.8 - main.dart" class="report-image code">
+                            
+                            <h5>B.8 Akun dan Menu Keluar di Pengaturan</h5>
+                            <p>Halaman Pengaturan ditambah dua baris di bagian bawah. Baris pertama menampilkan email akun yang sedang masuk, dibaca dari currentEmail pada AuthService. Baris kedua adalah menu Keluar. Ketika menu itu diketuk, tumpukan halaman terlebih dahulu ditutup sampai halaman pertama, barulah signOut dipanggil.</p>
+                            
+                            <img src="../images/aplikasi_mobile_laprak10/15-kode-b-9-potongan-lib-pages-settings-page-dart-akun-dan-keluar.png" alt="Kode B.9 - Settings Page" class="report-image code">
+                            
+                            <h5>B.9 Mencoba Login</h5>
+                            <p>Pengujian manual dilakukan pada telepon yang terhubung secara nirkabel. Urutannya adalah mendaftar akun baru dari formulir pendaftaran sampai masuk ke halaman utama, keluar melalui Pengaturan, mencoba masuk dengan kata sandi yang sengaja disalahkan untuk melihat pesan kesalahan, kemudian masuk kembali dengan kata sandi yang benar.</p>
+                            
+                            <img src="../images/aplikasi_mobile_laprak10/16-gambar-3-halaman-masuk-resepku.png" alt="Gambar 3 - Halaman Login" class="report-image screenshot">
+                            <img src="../images/aplikasi_mobile_laprak10/17-gambar-4-pesan-kesalahan-saat-kata-sandi-salah.png" alt="Gambar 4 - Pesan Error" class="report-image screenshot">
+                            <img src="../images/aplikasi_mobile_laprak10/18-gambar-5-halaman-pengaturan-menampilkan-akun-yang-sedang-masuk-dan-menu-keluar.png" alt="Gambar 5 - Halaman Pengaturan" class="report-image screenshot">
+                            <img src="../images/aplikasi_mobile_laprak10/19-gambar-6-akun-terdaftar-pada-firebase-console-authentication-users.png" alt="Gambar 6 - Firebase Console" class="report-image screenshot">
+                            
+                            <p><strong>Checkpoint 2</strong></p>
+                            <p>Empat gambar di atas memperlihatkan hasil Bagian B. Gambar pertama adalah halaman masuk ResepKu dengan kolom email dan kata sandi. Gambar kedua menunjukkan percobaan masuk dengan kata sandi salah yang ditolak dengan pesan tunggal "Email atau password salah." sesuai rancangan pemetaan pesan. Gambar ketiga adalah halaman Pengaturan yang menampilkan akun yang sedang aktif beserta menu Keluar. Gambar keempat adalah daftar pengguna pada Firebase Console yang menunjukkan akun yang didaftarkan dari aplikasi tercatat di sisi server.</p>
+                            <p>Keempat keadaan tersebut menunjukkan alur autentikasi bekerja dari ujung ke ujung: pengguna yang belum masuk tertahan di halaman masuk, kredensial yang salah ditolak dengan pesan yang aman, pengguna yang berhasil masuk dikenali identitasnya di dalam aplikasi, dan akunnya tercatat pada Firebase Console. Dengan demikian Checkpoint 2 dinyatakan tercapai.</p>
+                        </section>
+
+                        <section class="report-document-block">
+                            <h4>Bagian C — Ikon, Izin, Signing, dan APK Rilis</h4>
+                            <p>Bagian ini mengubah ResepKu dari aplikasi yang hanya dijalankan saat pengembangan menjadi aplikasi yang siap dipasang. Empat hal disiapkan: nama dan izin aplikasi pada manifest utama, ikon peluncur, nomor versi, dan penandatanganan paket rilis. Setelah itu APK dibangun per arsitektur prosesor dan dipasang di telepon untuk dibuktikan bahwa hasilnya benar-benar berjalan di luar mode debug.</p>
+                            
+                            <h5>C.1 Nama Aplikasi dan Izin INTERNET</h5>
+                            <p>Pada AndroidManifest utama, label aplikasi diatur menjadi ResepKu agar nama itulah yang tampil di bawah ikon pada layar telepon, dan ikon aplikasi diarahkan ke sumber daya launcher_icon yang akan dihasilkan pada langkah berikutnya. Baris yang paling menentukan adalah izin INTERNET. Selama pengembangan, manifest debug sudah menyertakan izin tersebut secara otomatis sehingga aplikasi tampak selalu dapat mengakses jaringan. Build rilis hanya memakai manifest utama, sehingga tanpa baris izin ini APK rilis tidak diizinkan Android mengakses internet sama sekali.</p>
+                            
+                            <img src="../images/aplikasi_mobile_laprak10/20-kode-c-1-potongan-android-app-src-main-androidmanifest-xml.png" alt="Kode C.1 - AndroidManifest.xml" class="report-image code">
+                            
+                            <h5>C.2 Membuat Ikon Peluncur</h5>
+                            <p>Ikon aplikasi dibuat dari gambar logo yang sudah dimiliki proyek. Konfigurasinya ditulis pada pubspec.yaml memakai package flutter_launcher_icons, mencakup ikon biasa dan ikon adaptif dengan latar berwarna oranye kemerahan yang selaras dengan warna utama aplikasi. Perintah dart run flutter_launcher_icons kemudian menghasilkan berkas ikon launcher_icon untuk berbagai kepadatan layar Android dan ukuran ikon iOS.</p>
+                            
+                            <img src="../images/aplikasi_mobile_laprak10/21-kode-c-2-konfigurasi-ikon-pada-pubspec-yaml.png" alt="Kode C.2 - pubspec.yaml launcher_icons" class="report-image code">
+                            <img src="../images/aplikasi_mobile_laprak10/22-kode-c-3-perintah-menghasilkan-ikon.png" alt="Kode C.3 - Perintah flutter_launcher_icons" class="report-image code">
+                            
+                            <h5>C.3 Menaikkan Versi Aplikasi</h5>
+                            <p>Versi aplikasi pada pubspec.yaml diatur menjadi 1.0.0+10. Angka sebelum tanda tambah adalah nama versi yang dilihat pengguna, sedangkan angka sesudahnya adalah kode versi yang dipakai Android untuk membandingkan mana paket yang lebih baru. Pada build yang dipisah per arsitektur, Flutter menambahkan nilai arsitektur ke kode versi; untuk prosesor arm64 yang dipakai telepon penulis, kode versi terpasang menjadi 2010.</p>
+                            
+                            <img src="../images/aplikasi_mobile_laprak10/23-kode-c-4-versi-pada-pubspec-yaml.png" alt="Kode C.4 - pubspec.yaml versi" class="report-image code">
+                            
+                            <h5>C.4 Keystore dan key.properties</h5>
+                            <p>Paket rilis harus ditandatangani dengan kunci milik pengembang. Kunci tersebut dibuat memakai keytool dengan alias upload dan masa berlaku yang panjang, disimpan sebagai berkas upload-keystore.jks di folder pengguna pada komputer penulis. Kata sandi keystore ditentukan saat pembuatan dan dicatat secara pribadi.</p>
+                            <p>Agar Gradle mengetahui lokasi dan kata sandi kunci tanpa menuliskannya ke dalam kode, dibuat berkas android/key.properties dari templat yang disediakan proyek. Isi berkas ini bersifat rahasia: ia tidak dilampirkan pada laporan, tidak diunggah ke repositori, dan baris android/key.properties serta *.jks ditambahkan ke .gitignore.</p>
+                            
+                            <img src="../images/aplikasi_mobile_laprak10/24-kode-c-5-perintah-membuat-keystore-rilis.png" alt="Kode C.5 - Perintah keystore" class="report-image code">
+                            <img src="../images/aplikasi_mobile_laprak10/25-kode-c-6-templat-android-key-properties-kata-sandi-disamarkan.png" alt="Kode C.6 - key.properties template" class="report-image code">
+                            
+                            <h5>C.5 Signing pada build.gradle.kts</h5>
+                            <p>Berkas android/app/build.gradle.kts diubah agar membaca key.properties apabila berkas itu ada, lalu memakai nilainya untuk membentuk konfigurasi signing bernama release. Konfigurasi tersebut kemudian dipasang pada build type release, sehingga setiap APK rilis yang dibangun otomatis ditandatangani dengan kunci penulis.</p>
+                            
+                            <img src="../images/aplikasi_mobile_laprak10/26-kode-c-7-potongan-android-app-build-gradle-kts.png" alt="Kode C.7 - build.gradle.kts signing" class="report-image code">
+                            
+                            <h5>C.6 Membangun dan Memasang APK Rilis</h5>
+                            <p>APK dibangun dengan perintah flutter build apk --split-per-abi, yang menghasilkan paket terpisah untuk setiap arsitektur prosesor di folder build/app/outputs/flutter-apk. Telepon penulis memakai prosesor arm64, sehingga berkas yang dipasang adalah app-arm64-v8a-release.apk.</p>
+                            
+                            <img src="../images/aplikasi_mobile_laprak10/27-kode-c-8-perintah-membangun-apk-rilis.png" alt="Kode C.8 - Perintah build apk" class="report-image code">
+                            
+                            <p><strong>Checkpoint 3</strong></p>
+                            <p>Gambar pertama menunjukkan halaman info aplikasi pada telepon: ikon ResepKu tampil sebagai ikon aplikasi dan versi yang terpasang adalah 1.0.0, sesuai versi yang diatur pada pubspec.yaml. Gambar kedua menunjukkan halaman utama aplikasi terpasang setelah pengguna masuk, dengan daftar resep yang berhasil dimuat dari jaringan lengkap beserta foto, kategori, waktu memasak, dan ratingnya. Footer identitas penulis terlihat pada gambar aplikasi.</p>
+                            <p>Dua gambar tersebut membuktikan rangkaian Bagian C bekerja: ikon dan nama aplikasi benar, versi sesuai, paket rilis berhasil ditandatangani dan dipasang, dan aplikasi terpasang dapat mengakses jaringan untuk memuat data. Dengan demikian Checkpoint 3 dinyatakan tercapai.</p>
+                        </section>
+
+                        <section class="report-document-block">
+                            <h4>Bagian D — Pengujian</h4>
+                            <p>Pengujian pada bagian ini dibagi dua. Pengujian otomatis memeriksa alur autentikasi dan pemetaan pesan kesalahan tanpa memerlukan jaringan maupun akun sungguhan. Pengujian manual memeriksa APK rilis yang sudah terpasang di telepon berdasarkan skenario yang ditentukan. Keduanya saling melengkapi: pengujian otomatis menjaga logika tetap benar setiap kali kode diubah, sedangkan pengujian manual membuktikan paket yang benar-benar diterima pengguna bekerja di perangkat nyata.</p>
+                            
+                            <h5>D.1 FakeAuthService</h5>
+                            <p>Widget test tidak dapat dipakai Firebase sungguhan karena tidak ada jaringan, tidak ada project yang terhubung, dan hasilnya akan bergantung pada keadaan server. Oleh karena itu dibuat FakeAuthService di folder test sebagai implementasi tiruan dari kontrak AuthService yang sama. Layanan tiruan ini menyimpan email pengguna yang sedang masuk di memori, mengirimkan status awal lalu setiap perubahannya melalui aliran broadcast meniru perilaku Firebase, dan hanya menerima satu kata sandi yang benar, yaitu rahasia123. Kata sandi lain ditolak dengan AuthException berisi pesan yang sama seperti pesan sungguhan.</p>
+                            
+                            <img src="../images/aplikasi_mobile_laprak10/30-kode-d-1-fakeauthservice-pada-test-fakes-dart.png" alt="Kode D.1 - FakeAuthService" class="report-image code">
+                            
+                            <h5>D.2 Widget Test Alur Login</h5>
+                            <p>Dua widget test ditambahkan untuk alur masuk. Test pertama memulai aplikasi dalam keadaan belum masuk, memastikan halaman masuk tampil, mengisi email dan kata sandi yang benar, mengetuk tombol Masuk, lalu memastikan halaman masuk hilang dan daftar resep tampil. Test kedua mengisi kata sandi yang salah dan memastikan pesan "Email atau password salah." tampil serta daftar resep tidak muncul.</p>
+                            
+                            <img src="../images/aplikasi_mobile_laprak10/31-kode-d-2-widget-test-login-berhasil-test-widget-test-dart.png" alt="Kode D.2 - Widget Test Login Berhasil" class="report-image code">
+                            <img src="../images/aplikasi_mobile_laprak10/32-kode-d-3-widget-test-kata-sandi-salah.png" alt="Kode D.3 - Widget Test Password Salah" class="report-image code">
+                            
+                            <h5>D.3 Unit Test Pesan Kesalahan</h5>
+                            <p>Fungsi messageFor adalah fungsi murni yang mengubah kode kesalahan menjadi pesan, sehingga ia cocok diuji sebagai unit test tanpa widget sama sekali. Berkas test/auth_service_test.dart memeriksa tiga hal: tiga kode yang berkaitan dengan kredensial menghasilkan pesan tunggal yang sama, kode lain menghasilkan pesan khususnya masing-masing, dan kode yang tidak dikenal tetap menghasilkan pesan cadangan.</p>
+                            
+                            <img src="../images/aplikasi_mobile_laprak10/33-kode-d-4-test-auth-service-test-dart.png" alt="Kode D.4 - Unit Test AuthService" class="report-image code">
+                            
+                            <p>Perintah yang dijalankan untuk memeriksa keseluruhan proyek adalah flutter analyze untuk analisis statis dan flutter test untuk menjalankan seluruh pengujian. Hasil akhirnya ditunjukkan dua gambar berikut: analisis statis bersih tanpa temuan, dan seluruh 20 pengujian lulus.</p>
+                            
+                            <img src="../images/aplikasi_mobile_laprak10/34-gambar-9-hasil-flutter-analyze-pada-folder-bagian-d-tidak-ada-temuan.png" alt="Gambar 9 - flutter analyze" class="report-image screenshot">
+                            <img src="../images/aplikasi_mobile_laprak10/35-gambar-10-hasil-flutter-test-pada-folder-bagian-d-seluruh-20-pengujian-lulus.png" alt="Gambar 10 - flutter test" class="report-image screenshot">
+                            
+                            <h5>D.4 Menguji APK Rilis</h5>
+                            <p>Pengujian manual dilakukan terhadap APK rilis yang terpasang di telepon, mengikuti tujuh skenario. Hasil pengamatan pada tabel berikut diisi berdasarkan bukti tangkapan layar dan kejadian yang benar-benar dialami selama pengerjaan, termasuk skenario tanpa koneksi yang diuji dengan menyalakan mode pesawat.</p>
+                            
+                            <img src="../images/aplikasi_mobile_laprak10/36-gambar-11-mode-pesawat-percobaan-masuk-menampilkan-pesan-tidak-ada-koneksi-internet.png" alt="Gambar 11 - Mode Pesawat" class="report-image screenshot">
+                            
+                            <p><strong>Tabel 1. Hasil pengujian APK rilis berdasarkan tujuh skenario.</strong></p>
+                            <p>Secara keseluruhan, ketujuh skenario menunjukkan APK rilis berperilaku sama dengan aplikasi saat pengembangan, dengan tambahan identitas pengguna dan ikon serta nama yang benar. Skenario tanpa koneksi pun tertangani dengan pesan yang jelas dan aplikasi tidak berhenti bekerja.</p>
+                        </section>
+
+                        <section class="report-document-block">
+                            <h4>Pertanyaan Analisis</h4>
+                            
+                            <p><strong>1. Mengapa tag Hero memakai id resep, dan apa yang terjadi jika semua foto memakai tag yang sama?</strong></p>
+                            <p>Tag adalah identitas yang dipakai Flutter untuk memasangkan widget Hero di halaman asal dengan widget Hero di halaman tujuan. Dengan pola recipe-image-&lt;id&gt;, setiap resep memiliki pasangan yang jelas: foto kecil resep yang diketuk terbang menuju foto besar resep yang sama, sedangkan foto resep lain tidak ikut bergerak. Apabila semua foto memakai tag yang sama, Flutter tidak dapat menentukan foto mana yang harus diterbangkan ke mana. Akibatnya animasi dapat salah sasaran, beberapa Hero dengan tag sama dalam satu halaman dapat menimbulkan kesalahan, atau animasi tidak berjalan sebagaimana mestinya.</p>
+                            
+                            <p><strong>2. AuthGate menyimpan Stream di initState. Hubungkan alasannya dengan aturan Future pada FutureBuilder.</strong></p>
+                            <p>Alasannya sama dengan aturan Future pada FutureBuilder: objek asinkron tidak boleh dibuat di dalam build, karena build dapat dipanggil berulang kali dan setiap pemanggilan akan membuat objek baru. Apabila authStateChanges() dipanggil di dalam build, setiap pembangunan ulang AuthGate akan membuat aliran baru sehingga pendengaran status masuk terputus atau dimulai lagi dari awal; tampilan dapat berkedip, menampilkan indikator memuat berulang kali, atau sesaat kembali ke halaman masuk. Dengan membuat aliran satu kali di initState dan menyimpannya pada field, StreamBuilder selalu memakai aliran yang sama pada setiap pembangunan ulang.</p>
+                            
+                            <p><strong>3. Firebase mengembalikan invalid-credential, baik ketika email tidak terdaftar maupun ketika kata sandi salah. Mengapa perilaku ini lebih aman?</strong></p>
+                            <p>Perilaku tersebut aman karena tidak memberi petunjuk kepada pihak yang mencoba menebak akun. Apabila pesannya dibedakan, penyerang dapat mencoba banyak alamat email dan dari perbedaan pesan itu mengetahui email mana saja yang benar-benar terdaftar, lalu memusatkan tebakan kata sandi hanya pada akun yang sudah diketahui ada. Dengan satu pesan yang sama untuk kedua keadaan, penyerang tidak tahu apakah yang salah emailnya atau kata sandinya, sehingga upaya memetakan akun terdaftar menjadi jauh lebih sulit.</p>
+                            
+                            <p><strong>4. Mengapa aplikasi berjalan normal saat flutter run, tetapi APK rilis tanpa izin INTERNET tidak dapat memuat data?</strong></p>
+                            <p>Penyebabnya adalah perbedaan manifest antara mode debug dan mode rilis. Saat flutter run, Flutter memakai manifest debug yang sudah menyertakan izin INTERNET secara otomatis untuk keperluan pengembangan, sehingga aplikasi dapat mengakses jaringan tanpa penulis menyatakan izin apa pun. Build rilis hanya memakai manifest utama pada android/app/src/main/AndroidManifest.xml, dan izin INTERNET tidak ditambahkan otomatis di sana. Tanpa baris uses-permission untuk INTERNET pada manifest utama, sistem Android menolak seluruh akses jaringan dari APK rilis.</p>
+                            
+                            <p><strong>5. Favorit masih disimpan di SQLite milik telepon. Apa akibatnya jika dua akun bergantian masuk di telepon yang sama, dan bagaimana Cloud Firestore dapat mengatasinya?</strong></p>
+                            <p>Karena basis data SQLite melekat pada perangkat, favorit yang tersimpan adalah milik telepon, bukan milik akun. Apabila dua akun bergantian masuk di telepon yang sama, akun kedua akan melihat favorit akun pertama, dan perubahan yang dibuatnya akan tercampur dengan favorit akun pertama, sehingga data dan privasi masing-masing akun tidak terjaga. Cloud Firestore mengatasi hal ini dengan menyimpan favorit di awan berdasarkan identitas akun, yaitu pada jalur users/{uid}/favorites/{recipeId} dengan uid berasal dari Firebase Authentication. Setiap akun memiliki koleksi favoritnya sendiri yang mengikuti akun ke perangkat mana pun, dan Security Rules memastikan setiap pengguna hanya dapat membaca dan menulis datanya sendiri.</p>
+                            <p>Perbedaan kedua gambar tersebut membuktikan favorit kini mengikuti akun, bukan perangkat. Bukti dari sisi server ditunjukkan gambar di atas: pada Firestore Console, dokumen favorit tersimpan di bawah koleksi users, dokumen UID akun pertama, dan subkoleksi favorites.</p>
+                        </section>
+
+                        <section class="report-document-block">
+                            <h4>Latihan 1 — Lupa Kata Sandi</h4>
+                            <p>Latihan pertama menambahkan jalan keluar bagi pengguna yang lupa kata sandinya. Pada kontrak AuthService ditambahkan metode sendPasswordReset, yang pada implementasi Firebase memanggil sendPasswordResetEmail. Firebase kemudian mengirim email berisi tautan untuk mengatur kata sandi baru ke alamat yang bersangkutan.</p>
+                            <p>Pada halaman masuk ditambahkan tombol teks "Lupa password?" yang hanya tampil pada mode masuk. Ketika tombol itu diketuk, alamat email yang sudah terisi pada kolom email divalidasi terlebih dahulu; apabila kosong atau formatnya keliru, pesan validasi ditampilkan dan tidak ada permintaan yang dikirim. Apabila email sah, permintaan reset dikirim dan pengguna diberi umpan balik melalui SnackBar berbunyi "Jika email terdaftar, tautan reset sudah dikirim."</p>
+                            
+                            <img src="../images/aplikasi_mobile_laprak10/37-kode-l1-1-metode-reset-pada-authservice.png" alt="Kode L1.1 - AuthService Reset" class="report-image code">
+                            <img src="../images/aplikasi_mobile_laprak10/38-kode-l1-2-penanganan-tombol-lupa-kata-sandi-pada-loginpage.png" alt="Kode L1.2 - LoginPage Reset" class="report-image code">
+                            <img src="../images/aplikasi_mobile_laprak10/39-gambar-12-snackbar-pemberitahuan-tautan-reset-kata-sandi-sudah-dikirim.png" alt="Gambar 12 - SnackBar Reset" class="report-image screenshot">
+                            <img src="../images/aplikasi_mobile_laprak10/40-gambar-13-email-reset-kata-sandi-yang-diterima-di-kotak-masuk-tautan-reset-tidak-ditampilk.png" alt="Gambar 13 - Email Reset" class="report-image screenshot">
+                            
+                            <p>Munculnya SnackBar tersebut menunjukkan permintaan reset berhasil dikirim ke Firebase tanpa kesalahan. Bukti penerimaannya ditunjukkan gambar di atas, yaitu email reset kata sandi yang masuk ke kotak masuk alamat yang didaftarkan.</p>
+                        </section>
+
+                        <section class="report-document-block">
+                            <h4>Latihan 2 — Ketuk Dua Kali untuk Favorit</h4>
+                            <p>Latihan kedua menambahkan gestur ketuk dua kali pada foto besar di halaman detail sebagai cara cepat menyimpan favorit, meniru kebiasaan pada aplikasi berbagi foto. Berbeda dengan tombol hati yang berfungsi sebagai saklar, ketuk dua kali hanya menambahkan favorit dan tidak pernah menghapusnya; menghapus tetap dilakukan melalui tombol hati.</p>
+                            <p>Animasi hati dikendalikan AnimationController berdurasi 700 milidetik dengan kurva elasticOut, yang membuat hati membesar melewati ukuran akhirnya lalu memantul halus. Skala hati bergerak dari 0 menuju 1,2. Setelah animasi maju selesai, controller dijalankan mundur agar hati menghilang lagi.</p>
+                            
+                            <img src="../images/aplikasi_mobile_laprak10/41-kode-l2-1-controller-animasi-dan-penanganan-ketuk-dua-kali.png" alt="Kode L2.1 - Controller Animasi" class="report-image code">
+                            <img src="../images/aplikasi_mobile_laprak10/42-kode-l2-2-area-foto-yang-menangkap-ketuk-dua-kali.png" alt="Kode L2.2 - GestureDetector" class="report-image code">
+                            <img src="../images/aplikasi_mobile_laprak10/43-gambar-14-hati-besar-meletup-setelah-foto-diketuk-dua-kali.png" alt="Gambar 14 - Animasi Hati" class="report-image screenshot">
+                            <img src="../images/aplikasi_mobile_laprak10/44-gambar-15-resep-yang-diketuk-dua-kali-masuk-daftar-favorit-saya.png" alt="Gambar 15 - Favorit Ditambahkan" class="report-image screenshot">
+                            
+                            <p>Dengan hasil tersebut, Latihan 2 dinyatakan tercapai: favorit bertambah melalui gestur ketuk dua kali dan animasi hati berjalan sebagaimana dirancang.</p>
+                        </section>
+
+                        <section class="report-document-block">
+                            <h4>Latihan 3 — Favorit per Akun dengan Cloud Firestore</h4>
+                            <p>Latihan bonus ini memindahkan penyimpanan favorit dari SQLite di telepon ke Cloud Firestore, mengikuti akun yang sedang masuk. Package cloud_firestore ditambahkan ke pubspec.yaml, basis data Firestore dibuat pada project Firebase yang sama dalam mode production, dan Security Rules diterbitkan agar setiap pengguna hanya dapat mengakses datanya sendiri.</p>
+                            <p>Kunci rancangan latihan ini adalah kontrak FavoriteStore yang sudah ada sejak modul sebelumnya. Karena halaman dan provider hanya mengenal kontrak tersebut, pemindahan penyimpanan cukup dilakukan dengan menulis implementasi baru bernama FirestoreFavoriteStore dan mengganti objek yang diberikan kepada FavoriteProvider di main.dart, tanpa mengubah halaman mana pun.</p>
+                            <p>Implementasi baru ini menyimpan setiap favorit sebagai dokumen pada jalur users/{uid}/favorites/{recipeId}, dengan uid diambil dari pengguna Firebase yang sedang masuk dan id resep sebagai nama dokumen. Seluruh operasi kontrak dipertahankan, termasuk catatan pribadi dan hitungan sudah dimasak dari modul sebelumnya.</p>
+                            
+                            <img src="../images/aplikasi_mobile_laprak10/45-kode-l3-1-potongan-lib-data-firestore-favorite-store-dart.png" alt="Kode L3.1 - FirestoreFavoriteStore" class="report-image code">
+                            <img src="../images/aplikasi_mobile_laprak10/46-kode-l3-2-security-rules-firestore-firestore-rules.png" alt="Kode L3.2 - Security Rules" class="report-image code">
+                            <img src="../images/aplikasi_mobile_laprak10/47-kode-l3-3-pemuatan-ulang-favorit-saat-akun-berganti-authgate.png" alt="Kode L3.3 - AuthGate" class="report-image code">
+                            
+                            <p>Pengujian dilakukan dengan dua akun pada telepon yang sama. Akun pertama menyimpan Chicken Alfredo Pasta sebagai favorit. Setelah keluar dan masuk dengan akun kedua, halaman Favorit Saya tampil kosong, yang berarti favorit akun pertama tidak bocor ke akun kedua.</p>
+                            
+                            <img src="../images/aplikasi_mobile_laprak10/48-gambar-16-favorit-akun-pertama-berisi-chicken-alfredo-pasta.png" alt="Gambar 16 - Akun 1 Favorit" class="report-image screenshot">
+                            <img src="../images/aplikasi_mobile_laprak10/49-gambar-17-favorit-akun-kedua-kosong-tidak-melihat-favorit-akun-pertama.png" alt="Gambar 17 - Akun 2 Kosong" class="report-image screenshot">
+                            <img src="../images/aplikasi_mobile_laprak10/50-gambar-18-data-favorit-akun-pertama-pada-firestore-console-di-users-uid-favorites-recipeid.png" alt="Gambar 18 - Firestore Console" class="report-image screenshot">
+                            
+                            <p>Perbedaan kedua gambar tersebut membuktikan favorit kini mengikuti akun, bukan perangkat. Bukti dari sisi server ditunjukkan gambar di atas: pada Firestore Console, dokumen favorit tersimpan di bawah koleksi users, dokumen UID akun pertama, dan subkoleksi favorites. Dengan hasil ini Latihan 3 dinyatakan tercapai.</p>
+                        </section>
+
+                        <section class="report-document-block">
+                            <h3>D. Kesimpulan</h3>
+                            <p>Praktikum 10 telah mengembangkan ResepKu menjadi aplikasi Flutter yang lengkap dengan tiga pencapaian utama. Pertama, dari sisi tampilan, animasi Hero memungkinkan foto resep bergerak mulus dari daftar/grid menuju detail, sementara AnimatedSwitcher memberi umpan balik visual pada perubahan status favorit, dan gestur double tap menambahkan cara interaktif untuk menyimpan favorit dengan animasi hati. Kedua, dari sisi pengguna, Firebase Authentication memberikan identitas digital melalui login, register, logout, dan fitur reset password, serta APK rilis yang telah ditandatangai memungkinkan aplikasi siap dipasang dan dibagikan ke perangkat.</p>
+                            
+                            <p>Ketiga, arsitektur berbasis kontrak (AuthService dan FavoriteStore) memungkinkan pemisahan logika dari implementasi, yang menghasilkan pengujian otomatis dengan FakeAuthService untuk 20 skenario yang seluruhnya lulus, serta migrasi penyimpanan favorit dari SQLite lokal ke Cloud Firestore tanpa mengubah halaman aplikasi. Dengan penyimpanan di Firestore yang mengikuti akun dan dijamin Security Rules, setiap pengguna kini memiliki koleksi favorit pribadi yang terpisah. Praktikum ini menunjukkan bahwa ResepKu kini telah menjadi aplikasi mobile yang siap pakai dengan animasi, autentikasi, distribusi, dan pengujian yang komprehensif.</p>
+                            
+                            <div class="d-flex justify-content-between mt-4">
+                                <a href="../report.html" class="btn btn-lg" style="background-color: var(--primary-color); color: white; padding: 12px 30px; border-radius: 8px; text-decoration: none; font-weight: 500; transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px;">
+                                    <i class="fas fa-arrow-left"></i> Kembali
+                                </a>
+                                <a href="https://github.com/Alramadhanny/2411533016_KelasA_AppMob_ResepKu/tree/Praktikum10" target="_blank" class="btn btn-lg" style="background-color: var(--primary-color); color: white; padding: 12px 30px; border-radius: 8px; text-decoration: none; font-weight: 500; transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px;">
+                                    <i class="fab fa-github"></i> Repository
+                                </a>
+                            </div>
+                        </section>
+
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-left">
+                <span class="copyright-year">© 2025</span>
+            </div>
+            <div class="footer-center">
+                <p>Abdullah Al Ramadhani</p>
+            </div>
+            <div class="footer-right">
+                <a href="https://www.instagram.com/a.a.ramadhanny/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://line.me/ti/p/T7sXDf6xJQ" target="_blank"><i class="fab fa-line"></i></a>
+                <a href="https://www.linkedin.com/in/abdullah-al-ramadhani-05066a322/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/Alramadhanny" target="_blank"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
